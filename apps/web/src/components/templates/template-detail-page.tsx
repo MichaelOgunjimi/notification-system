@@ -25,6 +25,7 @@ import { useToast } from "@/components/ui/toast";
 import { EmailSchemeToggle } from "@/components/email/email-scheme-toggle";
 import { useEmailColorScheme } from "@/components/email/use-email-color-scheme";
 import { absoluteFormatter } from "@/lib/audit-log";
+import { pinEmailColorScheme } from "@/lib/email-color-scheme";
 import { TemplateFormDialog } from "./template-form-dialog";
 import "./template-detail-page.css";
 
@@ -276,7 +277,7 @@ export function TemplateDetailPage({ organization, project, templateId }: Templa
               <iframe
                 className="template-detail-page__preview-frame"
                 title={`${template.name} preview`}
-                srcDoc={template.body}
+                srcDoc={pinEmailColorScheme(template.body, colorScheme)}
                 style={{ colorScheme }}
                 sandbox="allow-same-origin"
               />
