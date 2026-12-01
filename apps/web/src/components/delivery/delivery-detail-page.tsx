@@ -23,6 +23,7 @@ import { useToast } from "@/components/ui/toast";
 import { EmailSchemeToggle } from "@/components/email/email-scheme-toggle";
 import { useEmailColorScheme } from "@/components/email/use-email-color-scheme";
 import { absoluteFormatter } from "@/lib/audit-log";
+import { pinEmailColorScheme } from "@/lib/email-color-scheme";
 import "./delivery-detail-page.css";
 
 type DeliveryDetailPageProps = Readonly<{
@@ -327,7 +328,7 @@ export function DeliveryDetailPage({
           <iframe
             title="Rendered notification preview"
             sandbox=""
-            srcDoc={notification.renderedBody ?? ""}
+            srcDoc={pinEmailColorScheme(notification.renderedBody ?? "", colorScheme)}
             style={{ colorScheme }}
           />
         ) : (
